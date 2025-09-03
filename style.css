@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #efffff;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    color: #2600ff;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    background: #efffff;
+    padding: 20px;
+    display: flex;
+    justify-content: flex-start;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+ul {
+    display: flex;
+    gap: 30px;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.heading {
+    text-align: center;
+    margin: 30px 0;
+    color: #2600ff;
+    font-size: 40px;
+}
+
+.cards-container {
+    flex: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mood-cards {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+}
+
+.mood-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 200px;
+    text-align: center;
+}
+
+img {
+    width: 100px;
+    height: 100px;
+    transition: transform 0.5s ease-in-out;
+}
+
+img:hover {
+    transform: scale(1.2);
+    z-index: 1;
+    position: relative;
+}
+
+.button {
+    padding: 10px 20px;
+    background: #e8e4ff;
+    color: #2600ff;
+    border: black solid 1px;
+    border-radius: 10px;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #2600ff;
+    color: #ffffff;
+}
+
+.message {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #333;
+    min-height: 50px;
+    line-height: 1.4;
+}
+
+/* ✅ Responsive */
+@media (max-width: 600px) {
+    .heading {
+        font-size: 30px;
+    }
+    img {
+        width: 80px;
+        height: 80px;
+    }
+    .button {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+}

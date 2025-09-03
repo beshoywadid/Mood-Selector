@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Selector</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assests/images/red circle.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html"><h1>Mood Selector</h1></a></li>
+        </ul>
+    </nav>
+    <h2 class="heading">Choose Your Mood</h2>
+    <div class="cards-container">
+        <div class="mood-cards">
+            <div class="mood-card">
+                <img src="assests/images/happy face.png" alt="happy">
+                <p>Happy</p>
+                <button class="button" onclick="showQuote('happy', this)">Click Here</button>
+                <p class="message"></p>
+            </div>
+            <div class="mood-card">
+                <img src="assests/images/sad face.png" alt="sad">
+                <p>Sad</p>
+                <button class="button" onclick="showQuote('sad', this)">Click Here</button>
+                <p class="message"></p>
+            </div>
+            <div class="mood-card">
+                <img src="assests/images/angry face.png" alt="angry">
+                <p>Angry</p>
+                <button class="button" onclick="showQuote('angry', this)">Click Here</button>
+                <p class="message"></p>
+            </div>
+            <div class="mood-card">
+                <img src="assests/images/excited face.png" alt="excited">
+                <p>Excited</p>
+                <button class="button" onclick="showQuote('excited', this)">Click Here</button>
+                <p class="message"></p>
+            </div>
+        </div>
+    </div>
+    <script>
+    const quotes = {
+        happy: [
+            "😊 Happiness is not something ready made. It comes from your actions.",
+            "😁 A smile is happiness you'll find right under your nose.",
+            "🌞 Keep smiling, the world is brighter that way!"
+        ],
+        sad: [
+            "😢 Tears are words the heart can’t express.",
+            "💧 Every life has a measure of sorrow. Sometimes you just need to cry.",
+            "🌧️ Sadness flies away on the wings of time."
+        ],
+        angry: [
+            "😡 For every minute you are angry you lose sixty seconds of happiness.",
+            "🔥 Anger doesn’t solve anything. It builds nothing.",
+            "💥 Anger is a wind which blows out the lamp of the mind."
+        ],
+        excited: [
+            "🤩 Excitement is contagious, pass it on!",
+            "🎉 Good things are coming, get ready!",
+            "⚡ Life is short, stay excited!"
+        ]
+    };
+    function showQuote(mood, btn) {
+    document.querySelectorAll(".message").forEach(m => m.innerText = "");
+    const card = btn.closest(".mood-card");
+    const msg = card.querySelector(".message");
+    const randomQuote = quotes[mood][Math.floor(Math.random() * quotes[mood].length)];
+    msg.innerText = randomQuote;
+}
+    </script>
+</body>
+</html>
